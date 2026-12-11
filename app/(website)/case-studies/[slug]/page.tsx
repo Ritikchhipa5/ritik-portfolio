@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!cs) return {};
   const title = `${cs.title} — Case Study`;
   const description = cs.description ?? `How Ritik Chhipa built ${cs.title} — tech stack, process, and results.`;
-  const image = cs.images?.[0]?.src ?? "https://www.ritikchhipa.xyz/og-image.png";
+  const image = cs.images?.[0]?.src ?? "https://www.ritikchhipa.xyz/og-image.jpg";
   const url = `https://www.ritikchhipa.xyz/case-studies/${slug}`;
   return {
     title,

@@ -3,31 +3,35 @@ import "./globals.css";
 import Script from "next/script";
 import { SanityLive } from "@/sanity/lib/live";
 import { Toaster } from "@/components/ui/sonner";
+import { getSiteImages } from "@/api/site-images";
 
+// All three are variable fonts: leaving out `weight` loads one file per
+// style that covers every weight (200–800), instead of one file per weight.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
   style: ["italic", "normal"],
 });
 
+// DM Sans is never set in italic, so skip downloading its italic file.
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  style: ["italic", "normal"],
+  style: ["normal"],
 });
 
+// Inter is only used for small text and the footer: don't preload it, so it
+// doesn't compete with the hero image and headline fonts on first load.
 const inter = Inter({
   variable: "--font-inter",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  preload: false,
   subsets: ["latin"],
   style: ["italic", "normal"],
 });
 
 const BASE_URL = "https://www.ritikchhipa.xyz";
 
-export const metadata = {
+const staticMetadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: "Ritik Chhipa — AI SaaS & Full-Stack Developer | React, Next.js, React Native",
@@ -82,7 +86,7 @@ export const metadata = {
     siteName: "Ritik Chhipa",
     images: [
       {
-        url: `${BASE_URL}/og-image.png`,
+        url: `${BASE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "Ritik Chhipa — AI SaaS & Full-Stack Developer",
@@ -96,7 +100,7 @@ export const metadata = {
     title: "Ritik Chhipa — AI SaaS & Full-Stack Developer",
     description:
       "Top Rated Upwork freelancer. React, Next.js, React Native, OpenAI. 100% Job Success. 50+ clients worldwide.",
-    images: [`${BASE_URL}/og-image.png`],
+    images: [`${BASE_URL}/og-image.jpg`],
     creator: "@ritikchhipa5",
   },
   robots: {
@@ -110,6 +114,19 @@ export const metadata = {
     },
   },
 };
+
+export async function generateMetadata() {
+  const { ogImage } = await getSiteImages();
+  const image = ogImage ?? `${BASE_URL}/og-image.jpg`;
+  return {
+    ...staticMetadata,
+    openGraph: {
+      ...staticMetadata.openGraph,
+      images: [{ ...staticMetadata.openGraph.images[0], url: image }],
+    },
+    twitter: { ...staticMetadata.twitter, images: [image] },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -137,7 +154,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Ritik Chhipa",
               url: BASE_URL,
-              image: `${BASE_URL}/og-image.png`,
+              image: `${BASE_URL}/og-image.jpg`,
               jobTitle: "AI SaaS & Full-Stack Developer",
               description:
                 "Top Rated Upwork freelancer specialising in AI SaaS platforms, React, Next.js, React Native, and OpenAI integrations. 100% Job Success. 50+ clients across US, UK, Canada, Singapore, and UAE.",
@@ -202,13 +219,6 @@ export default function RootLayout({
             gtag('config', 'G-TFKGWBDWZV');
           `}
         </Script>
-        <Script
-          id="adsense-script"
-          strategy="afterInteractive"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4548722974359094"
-          crossOrigin="anonymous"
-        />
         <>{children}</>
         <SanityLive />
         <Toaster />

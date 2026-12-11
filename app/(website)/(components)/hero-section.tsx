@@ -10,7 +10,7 @@ import CustomButton from "@/components/custom-btn";
 const hedline =
   "Building premium, scalable products with me. Creating web, mobile, UI, and beyond—experiences that truly work.";
 
-function HeroSection() {
+function HeroSection({ heroImage }: { heroImage?: string }) {
   return (
     <div className="relative w-full  bg-[#EAFECF] overflow-hidden">
       {/* Background */}
@@ -39,7 +39,7 @@ function HeroSection() {
           className="flex-1 relative flex items-end justify-center overflow-hidden"
         >
           <Image
-            src={IMAGES.ritik_full.src}
+            src={heroImage ?? IMAGES.ritik_full.src}
             width={920}
             height={1190}
             alt="Ritik"

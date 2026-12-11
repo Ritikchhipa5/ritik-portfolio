@@ -4,7 +4,7 @@ import SectionHeading from "@/app/(website)/(components)/section-heading";
 import { IMAGES } from "@/assets/images";
 import Image from "next/image";
 
-function WhoAmI() {
+function WhoAmI({ heroImage }: { heroImage?: string }) {
   return (
     <div id="about" className="relative py-10 md:py-20 px-4 max-w-7xl mx-auto ">
       <SectionHeading
@@ -19,7 +19,7 @@ function WhoAmI() {
             <Image
               width={1000}
               height={1000}
-              src={IMAGES.ritik_full.src}
+              src={heroImage ?? IMAGES.ritik_full.src}
               className="rounded-3xl aspect-square w-full object-contain px-10 pt-10"
               alt="Ritik"
             />

@@ -1,11 +1,7 @@
 import ellipse from "./ellipse.svg";
-import ritik_full from "./ritik-full.png";
+import ritik_full from "./ritik-full.webp";
 import faded_white from "./faded-white.png";
 import ellipse_footer from "./ellipse-footer.svg";
-import portfolio_1 from "./portfolio/portfolio-1.png";
-import portfolio_2 from "./portfolio/portfolio-2.png";
-import portfolio_3 from "./portfolio/portfolio-3.png";
-import portfolio_4 from "./portfolio/portfolio-4.png";
 import avtar_1 from "./avatars/avatar-1.png";
 import avtar_2 from "./avatars/avatar-2.png";
 import avtar_3 from "./avatars/avatar-3.png";
@@ -21,23 +17,13 @@ import react from "./icons/react.svg";
 import vscode from "./icons/vs-code.png";
 import typescript from "./icons/type.png";
 
-import screen from "./screen.png";
-import deliver_screen from "./deliver-screen.png";
 
 export const IMAGES = {
   ellipse,
-  screen,
   ritik_full,
-  deliver_screen,
   faded_white,
 
   ellipse_footer,
-  portfolio: {
-    1: portfolio_1,
-    2: portfolio_2,
-    3: portfolio_3,
-    4: portfolio_4,
-  },
   avatars: {
     1: avtar_1,
     2: avtar_2,

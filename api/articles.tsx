@@ -34,6 +34,7 @@ export async function getPostBySlug(slug: string) {
   return data;
 }
 
+// Cards only: leave out `body` so full articles aren't shipped to the browser.
 export async function getTopPosts() {
   const { data } = await sanityFetch({
     query: `*[_type == "post"]{
@@ -59,14 +60,7 @@ export async function getTopPosts() {
       categories[]->{
         title
       },
-      publishedAt,
-      body[]{
-        ...,
-        _type == "image" => {
-          ...,
-          asset->
-        }
-      }
+      publishedAt
     }`,
   });
   return data;

@@ -12,12 +12,13 @@ function Layout({ children }: { children: React.ReactNode }) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setTransition(true), 1250);
-    const timer2 = setTimeout(() => setIsLoaded(true), 2500);
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(timer2);
-    };
+    // Logo intro: the name draws in the centre, then moves to the corner.
+    const timer = setTimeout(() => {
+      setTransition(true);
+      // Unlock scrolling as soon as the content is visible.
+      setIsLoaded(true);
+    }, 1250);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

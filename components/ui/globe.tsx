@@ -54,8 +54,6 @@ export function Globe({
   className?: string;
   config?: COBEOptions;
 }) {
-  let phi = 0;
-  let width = 0;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerInteracting = useRef<number | null>(null);
   const pointerInteractionMovement = useRef(0);
@@ -83,6 +81,8 @@ export function Globe({
   };
 
   useEffect(() => {
+    let phi = 0;
+    let width = 0;
     const onResize = () => {
       if (canvasRef.current) {
         width = canvasRef.current.offsetWidth;
@@ -96,6 +96,7 @@ export function Globe({
     // when WebGL is unavailable (hardware acceleration off, blocklisted GPU),
     // so skip the globe instead of taking down the whole page.
     let globe: ReturnType<typeof createGlobe> | null = null;
+    let observer: IntersectionObserver | null = null;
     if (canvasRef.current && hasWebGL()) {
       try {
         globe = createGlobe(canvasRef.current, {
@@ -112,12 +113,20 @@ export function Globe({
         setTimeout(() => {
           if (canvasRef.current) canvasRef.current.style.opacity = "1";
         }, 0);
+
+        // cobe redraws every frame forever; only render while on screen so
+        // the globe doesn't burn CPU/GPU (and drain battery) for the whole visit.
+        observer = new IntersectionObserver(([entry]) =>
+          globe?.toggle(entry.isIntersecting)
+        );
+        observer.observe(canvasRef.current);
       } catch (err) {
         console.warn("Globe disabled: WebGL failed to initialise", err);
       }
     }
 
     return () => {
+      observer?.disconnect();
       globe?.destroy();
       window.removeEventListener("resize", onResize);
     };

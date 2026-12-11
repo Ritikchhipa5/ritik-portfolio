@@ -19,7 +19,21 @@ export default defineConfig({
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schemaTypes' folder
-  schema,
+  schema: {
+    ...schema,
+    // "Site Images" is a single document: hide it from "create new" menus
+    templates: (templates) =>
+      templates.filter(({ schemaType }) => schemaType !== "siteImages"),
+  },
+  document: {
+    actions: (actions, { schemaType }) =>
+      schemaType === "siteImages"
+        ? actions.filter(
+            ({ action }) =>
+              action && ["publish", "discardChanges", "restore"].includes(action)
+          )
+        : actions,
+  },
   plugins: [
     codeInput(),
 
