@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowUpRight, LucideIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import type { ComponentType } from "react";
 import { cn } from "@/lib/utils";
 
 type CustomButtonProps = {
   label: string;
   onClick?: () => void;
   className?: string;
-  icon?: LucideIcon;
+  icon?: ComponentType<{ size?: number; className?: string }>;
   inverted?: boolean;
 };
 

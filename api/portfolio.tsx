@@ -119,11 +119,12 @@ export async function getTopPortfolios() {
 
 export async function getPortfolios() {
   const { data } = await sanityFetch({
-    query: `*[_type == "portfolio"]{
+    query: `*[_type == "portfolio"] | order(order asc, _createdAt desc){
       _id,
       title,
       description,
       tags,
+      categories,
       siteUrl,
       isCaseStudy,
       "slug": slug.current,

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<path id="a1" d="M53.5,259.2 A158,158 0 0,1 279.0,63.2"/>
+<path id="a2" d="M286.1,67.5 A158,158 0 0,1 279.0,336.8"/>
+</defs>
+<g transform="translate(204,226) scale(1.24) translate(-214,-240)">
+<g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- neck + shoulders -->
+  <path d="M168 300 C170 318 168 332 162 344"/>
+  <path d="M236 302 C236 318 240 332 246 344"/>
+  <!-- back of head -->
+  <path d="M150 238 C144 262 150 284 168 300"/>
+  <!-- face profile: forehead, brow, nose, lips, chin -->
+  <path d="M262 176 C266 190 266 200 268 208 C272 218 282 228 286 238 C288 244 282 247 274 248 C276 252 278 256 276 260 C280 264 278 270 272 272"/>
+  <!-- beard jaw -->
+  <path d="M272 272 C272 290 258 304 236 306 C218 307 204 300 196 286"/>
+  <!-- beard hatching -->
+  <path d="M204 268 L198 280 M214 274 L208 290 M226 278 L222 296 M238 280 L236 298 M250 278 L252 294 M260 272 L264 286" stroke-width="2.4"/>
+  <!-- moustache -->
+  <path d="M258 252 C264 250 270 252 274 252" stroke-width="2.4"/>
+  <!-- smile -->
+  <path d="M258 262 C262 266 268 266 272 262" stroke-width="2.4"/>
+  <!-- ear -->
+  <path d="M204 228 C194 222 186 230 188 242 C190 252 198 258 206 254"/>
+  <path d="M198 236 C196 242 198 246 202 246" stroke-width="2.4"/>
+  <!-- glasses: lens + arm -->
+  <rect x="246" y="200" width="30" height="26" rx="9"/>
+  <path d="M246 210 L206 222"/>
+  <!-- eye + brow -->
+  <path d="M258 212 L264 212" stroke-width="2.8"/>
+  <path d="M250 194 C256 190 264 190 270 193" stroke-width="2.8"/>
+</g>
+<!-- hair -->
+<path fill="#FFFFFF" d="M150 240 C138 212 144 178 166 160 C184 146 208 138 232 136 C250 134 268 134 280 143 C289 151 286 166 275 172 C266 170 258 172 250 176 C238 182 226 182 216 186 C206 192 204 204 206 214 C206 220 202 226 196 224 C190 222 186 216 184 208 C178 214 176 226 178 236 C170 242 158 244 150 240 Z"/>
+<!-- hair texture lines (negative) -->
+<g fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+  <path d="M186 164 C204 154 230 148 258 148"/>
+  <path d="M174 184 C190 174 212 168 236 168"/>
+  <path d="M168 204 C176 196 186 190 198 188"/>
+</g>
+</g>
+<text font-family="DM Sans, sans-serif" font-weight="700" font-size="30" letter-spacing="3.5" fill="#FFFFFF"><textPath href="#a1" startOffset="50%" text-anchor="middle">RITIK CHHIPA</textPath></text>
+<text font-family="DM Sans, sans-serif" font-weight="300" font-size="26" letter-spacing="3" fill="#FFFFFF"><textPath href="#a2" startOffset="50%" text-anchor="middle">DESIGN &amp; DEV</textPath></text>
+</svg>
