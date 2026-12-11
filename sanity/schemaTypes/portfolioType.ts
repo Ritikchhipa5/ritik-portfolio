@@ -1,5 +1,6 @@
 import { DocumentTextIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
+import { PORTFOLIO_CATEGORIES } from "../../lib/portfolio-categories";
 
 export const portfolioType = defineType({
   name: "portfolio",
@@ -106,15 +107,11 @@ export const portfolioType = defineType({
       title: "Categories",
       type: "array",
       of: [{ type: "string" }],
+      description:
+        "Folders this project appears in on the portfolio page. Leave empty to sort it by its tags.",
       options: {
-        list: [
-          { title: "Website", value: "Website" },
-          { title: "SaaS", value: "SaaS" },
-          { title: "Mobile App", value: "Mobile App" },
-          { title: "AI Integration", value: "AI Integration" },
-        ],
+        list: PORTFOLIO_CATEGORIES.map((c) => ({ title: c.label, value: c.value })),
       },
-      hidden: ({ document }) => !document?.isCaseStudy,
     }),
 
     defineField({
