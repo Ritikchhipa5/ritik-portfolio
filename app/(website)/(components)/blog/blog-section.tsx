@@ -6,7 +6,6 @@ async function BlogSection() {
   const posts = await getTopPosts();
 
   const postsData = posts?.map((article: any) => ({
-    body: article?.body || {},
     title: article?.title || "",
     slug: article?.slug?.current || "",
     publishedDate: article?.publishedAt || "",

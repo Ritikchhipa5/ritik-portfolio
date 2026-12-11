@@ -21,8 +21,11 @@ import FaqSection from "@/app/(website)/(components)/faq-section";
 import WhoAmI from "@/app/(website)/(components)/who-am-i";
 import ContactSocialCards from "@/components/contact/contact-social-cards";
 import CalendlyButton from "@/app/(website)/contact/calendly-button";
+import { getSiteImages } from "@/api/site-images";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { heroImage } = await getSiteImages();
+
   return (
     <>
       <div className="relative w-full     py-20 overflow-hidden">
@@ -77,7 +80,7 @@ export default function ContactPage() {
           </a>
         </div>
       </div>
-      <WhoAmI />
+      <WhoAmI heroImage={heroImage} />
 
       {/* Let me introduce myself */}
       <div className="relative w-full py-20 overflow-hidden">

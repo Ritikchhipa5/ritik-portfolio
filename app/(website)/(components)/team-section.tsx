@@ -11,7 +11,7 @@ const TEAM = [
     name: "Ritik Chhipa",
     role: "Software Engineer & Product Builder",
     bio: "Building end-to-end digital products — from fast MVPs to production-grade SaaS and mobile apps. 4+ years, 50+ clients, zero compromises on quality.",
-    image: "/ritik-team.png",
+    image: "/ritik-team.jpg",
     tags: [
       "Next.js",
       "React Native",
@@ -31,7 +31,7 @@ const TEAM = [
     name: "Angelina Kalinnikova",
     role: "UI/UX Designer",
     bio: "Crafting intuitive, pixel-perfect interfaces that users love. Specialised in product design, design systems, and brand identity.",
-    image: "/angelina.png",
+    image: "/angelina.jpg",
     tags: [
       "Figma",
       "Design Systems",
@@ -47,8 +47,16 @@ const TEAM = [
   },
 ];
 
-export default function TeamSection() {
+export default function TeamSection({
+  ritikImage,
+  angelinaImage,
+}: {
+  ritikImage?: string;
+  angelinaImage?: string;
+}) {
   const { push } = useRouter();
+  const uploaded = [ritikImage, angelinaImage];
+  const team = TEAM.map((m, i) => ({ ...m, image: uploaded[i] ?? m.image }));
 
   return (
     <section className="relative py-10 md:py-20 px-4 max-w-7xl mx-auto">
@@ -58,7 +66,7 @@ export default function TeamSection() {
       />
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {TEAM.map((member, i) => (
+        {team.map((member, i) => (
           <motion.div
             key={member.name}
             initial={{ opacity: 0, y: 32 }}
@@ -74,6 +82,7 @@ export default function TeamSection() {
                   src={member.image}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (

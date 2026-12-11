@@ -77,7 +77,7 @@ const DATA = {
     social: {
       Resume: {
         name: "Ritik Resume",
-        url: "https://drive.google.com/file/d/1WJ8jcYVR4VFfCsNES50esrdgNJWCPcE-/view?usp=sharing",
+        url: "https://drive.google.com/file/d/12tYObdNLg1WK6QHrNHVaUt-wSpFGH4-t/view",
         icon: Icons.resume,
       },
       GitHub: {

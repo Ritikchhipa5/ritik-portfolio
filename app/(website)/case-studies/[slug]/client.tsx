@@ -170,7 +170,7 @@ export default function CaseStudyDetailClient({ cs }: { cs: CaseStudy }) {
                     )}
                   </div>
                   <div className="relative aspect-[16/10]">
-                    <Image src={img.src} alt={img.label} fill className="object-cover" />
+                    <Image src={img.src} alt={img.label} fill sizes="(max-width: 930px) 88vw, 820px" className="object-cover" />
                   </div>
                   <div className="px-5 py-3 bg-white border-t border-neutral-100">
                     <p className="font-dm-sans text-xs text-gray-400">{img.label}</p>

@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { getSiteImages } from "@/api/site-images";
 import HeroSection from "@/app/(website)/(components)/hero-section";
 import ClientLogos from "@/app/(website)/(components)/client-logos";
 import MyGoal from "@/app/(website)/(components)/my-goal";
@@ -35,10 +36,12 @@ const FaqSection = dynamic(
   () => import("@/app/(website)/(components)/faq-section")
 );
 
-export default function Home() {
+export default async function Home() {
+  const images = await getSiteImages();
+
   return (
     <>
-      <HeroSection />
+      <HeroSection heroImage={images.heroImage} />
       <ClientLogos />
       <MyGoal />
       <WorkWithMeSection />
@@ -47,8 +50,11 @@ export default function Home() {
       <CaseStudiesSection />
       <WhatIBringSection />
       <WhyChooseMeSection />
-      <TeamSection />
-      <ProcessSection />
+      <TeamSection
+        ritikImage={images.teamRitik}
+        angelinaImage={images.teamAngelina}
+      />
+      <ProcessSection screenImage={images.processScreen} />
       <Testimonials />
       <BlogSection />
       <FaqSection />

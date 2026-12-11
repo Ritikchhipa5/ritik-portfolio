@@ -80,6 +80,7 @@ export const PortfolioCard = ({
               src={images[0].asset.url}
               alt={title}
               fill
+              sizes="(max-width: 768px) 100vw, 620px"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
           )}

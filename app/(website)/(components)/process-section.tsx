@@ -14,7 +14,7 @@ import {
   thirdRow,
 } from "@/app/(website)/(components)/technology-section";
 
-const features = [
+const getFeatures = (screenImage?: string) => [
   {
     Icon: Search,
     name: "Discover",
@@ -51,13 +51,16 @@ const features = [
     className: "col-span-3 lg:col-span-2",
     background: (
       <div className="absolute bottom-4 h-full  w-full flex items-center  border-none mask-[linear-gradient(to_top,transparent_10%,#000_60%)] md:mask-[linear-gradient(to_top,transparent_10%,#000_80%)] transition-all duration-300 ease-out group-hover:scale-90">
-        <Image
-          alt="screen"
-          src={IMAGES.screen.src}
-          width={1000}
-          height={1000}
-          className="absolute  w-full h-full  object-contain"
-        />
+        {screenImage && (
+          <Image
+            alt="screen"
+            src={screenImage}
+            width={1000}
+            height={1000}
+            sizes="(max-width: 1024px) 100vw, 700px"
+            className="absolute  w-full h-full  object-contain"
+          />
+        )}
       </div>
     ),
   },
@@ -136,7 +139,9 @@ const features = [
   },
 ];
 
-export function ProcessSection() {
+// screenImage: "Process section screenshot" from Studio → Site Images.
+export function ProcessSection({ screenImage }: { screenImage?: string }) {
+  const features = getFeatures(screenImage);
   return (
     <div className="relative py-10 md:py-20 px-4 max-w-7xl mx-auto ">
       <SectionHeading

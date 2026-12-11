@@ -45,6 +45,7 @@ const BlogCard = ({
           src={mainImage}
           alt={title}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 400px"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         {/* Arrow badge on hover */}
@@ -60,11 +61,12 @@ const BlogCard = ({
           <span className="relative flex shrink-0 overflow-hidden w-5 h-5 rounded-full ring-1 ring-neutral-200">
             <Image
               fill
+              sizes="20px"
               className="object-cover"
               alt={author?.name || "author"}
               src={
                 author?.image
-                  ? urlFor(author.image).url()
+                  ? urlFor(author.image).width(48).height(48).url()
                   : IMAGES.avatars[1].src
               }
             />
