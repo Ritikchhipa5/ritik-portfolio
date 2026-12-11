@@ -1,9 +1,9 @@
 import { IMAGES } from "@/assets/images";
 import Image from "next/image";
 import BlogList from "@/app/(website)/(components)/blog/blog-list";
-import { PortfolioCard } from "@/app/(website)/(components)/portfolio-card";
 import { getPortfolios } from "@/api/portfolio";
 import PortfolioHeader from "@/components/portfolio/portfolio-header";
+import PortfolioBrowser from "@/components/portfolio/portfolio-browser";
 
 export const metadata = {
   title: "Portfolio — Projects by Ritik Chhipa",
@@ -39,21 +39,7 @@ async function PortfolioPage() {
           {/* Headline */}
           <PortfolioHeader />
 
-          {/* Social Cards */}
-          <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolios.map((item: any, index: number) => (
-              <PortfolioCard
-                title={item.title}
-                description={item.description}
-                images={item.images}
-                tags={item.tags}
-                index={index}
-                key={index}
-                siteUrl={item.siteUrl}
-                caseStudySlug={item.isCaseStudy ? item.slug : undefined}
-              />
-            ))}
-          </div>
+          <PortfolioBrowser portfolios={portfolios} />
           <BlogList />
         </div>
       </div>

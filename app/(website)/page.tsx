@@ -6,6 +6,9 @@ import MyGoal from "@/app/(website)/(components)/my-goal";
 import WorkWithMeSection from "@/app/(website)/(components)/work-with-me";
 import TechnologySection from "@/app/(website)/(components)/technology-section";
 
+const StatementBand = dynamic(
+  () => import("@/app/(website)/(components)/statement-band")
+);
 const Portfolio = dynamic(
   () => import("@/app/(website)/(components)/portfolio")
 );
@@ -46,6 +49,7 @@ export default async function Home() {
       <MyGoal />
       <WorkWithMeSection />
       <TechnologySection />
+      <StatementBand />
       <Portfolio />
       <CaseStudiesSection />
       <WhatIBringSection />

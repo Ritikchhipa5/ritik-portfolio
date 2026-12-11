@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><path id="t" d="M87.2,263.0 A120,120 0 0,0 312.8,263.0"/>
+<clipPath id="body"><circle cx="200" cy="222" r="92"/><rect x="0" y="0" width="400" height="222"/></clipPath></defs>
+<!-- backdrop circle -->
+<circle cx="200" cy="222" r="92" fill="#111111"/>
+<!-- torso / tee -->
+<path clip-path="url(#body)" fill="#111111" stroke="#F6F6F4" stroke-width="4" stroke-linejoin="round" d="M120 312 C118 262 136 224 176 212 L224 212 C264 224 282 262 280 312 Z"/>
+<!-- neck -->
+<path fill="#F6F6F4" stroke="#111111" stroke-width="4" stroke-linejoin="round" d="M184 176 L184 210 C192 222 208 222 216 210 L216 176 Z"/>
+<!-- collar line -->
+<path fill="none" stroke="#F6F6F4" stroke-width="3" stroke-linecap="round" d="M176 214 C186 230 214 230 224 214"/>
+<!-- ears -->
+<ellipse cx="164" cy="140" rx="7" ry="11" fill="#F6F6F4" stroke="#111111" stroke-width="4"/>
+<ellipse cx="236" cy="140" rx="7" ry="11" fill="#F6F6F4" stroke="#111111" stroke-width="4"/>
+<!-- face -->
+<path fill="#F6F6F4" stroke="#111111" stroke-width="4" d="M166 120 C166 96 182 84 200 84 C218 84 234 96 234 120 L234 150 C234 176 218 192 200 192 C182 192 166 176 166 150 Z"/>
+<!-- beard (solid) -->
+<path fill="#111111" d="M166 150 C170 158 176 162 184 160 C192 158 208 158 216 160 C224 162 230 158 234 150 L234 154 C234 178 218 194 200 194 C182 194 166 178 166 154 Z"/>
+<!-- smile cut into beard -->
+<path fill="#F6F6F4" d="M186 171 C192 180 208 180 214 171 C206 174 194 174 186 171 Z"/>
+<!-- glasses -->
+<g fill="none" stroke="#111111" stroke-width="3.5" stroke-linejoin="round">
+  <rect x="170" y="124" width="25" height="19" rx="6"/>
+  <rect x="205" y="124" width="25" height="19" rx="6"/>
+  <path d="M195 131 C198 128 202 128 205 131"/>
+</g>
+<!-- hair: swept-up quiff -->
+<path fill="#111111" d="M160 128 C154 100 162 72 186 62 C204 54 228 54 242 66 C254 76 252 96 240 104 C236 96 226 92 214 94 C198 96 182 100 172 110 C168 116 166 124 166 130 Z"/>
+<!-- left hand holding a code tag -->
+<g stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="118" y="214" width="46" height="30" rx="8" fill="#F6F6F4"/>
+  <path d="M133 224 L127 229 L133 234 M149 224 L155 229 L149 234 M144 222 L138 236" fill="none" stroke-width="3.2"/>
+  <path fill="#F6F6F4" d="M128 244 C126 252 128 262 136 266 C146 270 156 266 158 256 L158 244 Z"/>
+  <path d="M136 252 L150 252 M136 259 L148 259" fill="none" stroke-width="2.6"/>
+</g>
+<!-- right hand holding a stylus -->
+<g stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#F6F6F4" d="M252 176 L262 172 L276 212 L266 216 Z"/>
+  <path fill="#111111" d="M252 176 L262 172 L256 162 Z" stroke-width="2"/>
+  <path fill="#F6F6F4" d="M254 210 C250 220 252 232 262 236 C272 240 282 234 282 224 L280 208 Z"/>
+  <path d="M260 218 L274 216 M261 226 L273 224" fill="none" stroke-width="2.6"/>
+</g>
+<path fill="#111111" d="M282,92 C283.8,102.2 283.8,102.2 294,104 C283.8,105.8 283.8,105.8 282,116 C280.2,105.8 280.2,105.8 270,104 C280.2,102.2 280.2,102.2 282,92 Z"/>
+<path fill="#111111" d="M300,129 C301.05,134.95 301.05,134.95 307,136 C301.05,137.05 301.05,137.05 300,143 C298.95,137.05 298.95,137.05 293,136 C298.95,134.95 298.95,134.95 300,129 Z"/>
+<path fill="#111111" d="M112,152 C113.2,158.8 113.2,158.8 120,160 C113.2,161.2 113.2,161.2 112,168 C110.8,161.2 110.8,161.2 104,160 C110.8,158.8 110.8,158.8 112,152 Z"/>
+<text font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="6" fill="#111111"><textPath href="#t" startOffset="50%" text-anchor="middle">RITIK CHHIPA</textPath></text>
+</svg>
