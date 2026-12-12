@@ -251,3 +251,102 @@ html {
     transform: translateY(0);
   }
 }
+
+/* ── Logo intro (components/intro-overlay.tsx) ───────────────────────────
+   0–0.55s  signature draws in the centre (2× size) on white
+   0.6–1.0s it glides to the header corner while the white fades away
+   1.0s     the real header logo takes over                              */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  color: #111827;
+  background-color: #ffffff;
+  animation: intro-overlay-out 1s ease forwards;
+}
+
+.intro-logo {
+  position: absolute;
+  /* Same box as the header logo (Logo size="sm": h-7, width 126). */
+  height: 28px;
+  width: 126px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(2);
+  animation: intro-logo-move 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+}
+
+.intro-logo-path {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.9;
+  animation: intro-logo-draw 0.55s ease-in-out forwards;
+}
+
+/* Header logo stays hidden until the intro logo lands on it. */
+.intro-corner-logo {
+  animation: intro-corner-in 0s linear 1s both;
+}
+
+@keyframes intro-logo-draw {
+  60% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+@keyframes intro-logo-move {
+  to {
+    /* Header: max-w-7xl (80rem) centred, logo at left-5 / top-8. */
+    top: 32px;
+    left: max(20px, calc((100% - 80rem) / 2 + 20px));
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes intro-overlay-out {
+  0%,
+  60% {
+    background-color: rgb(255 255 255 / 1);
+  }
+  95% {
+    background-color: rgb(255 255 255 / 0);
+    visibility: visible;
+  }
+  100% {
+    background-color: rgb(255 255 255 / 0);
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-corner-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Already seen this visit, or reduced motion: no intro. */
+html[data-intro-seen] .intro-overlay {
+  display: none;
+}
+html[data-intro-seen] .intro-corner-logo {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+  .intro-corner-logo {
+    animation: none;
+  }
+}

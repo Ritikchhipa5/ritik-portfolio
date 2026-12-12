@@ -64,12 +64,13 @@ export default function Header() {
       className="fixed inset-x-0 top-0 h-20 z-40 flex items-center justify-center"
     >
       <div className="relative max-w-7xl size-full">
-        {/* The page shows straight away; the name draws itself in the corner. */}
+        {/* The intro (components/intro-overlay.tsx) draws the name in the
+            centre and lands it here. */}
         <div
           onClick={() => push("/")}
-          className="absolute cursor-pointer z-30 left-5 top-8"
+          className="intro-corner-logo absolute cursor-pointer z-30 left-5 top-8"
         >
-          <Logo size="sm" draw />
+          <Logo size="sm" initial={false} />
         </div>
 
         <div className="absolute top-7 right-5 z-50 flex items-center gap-x-4">

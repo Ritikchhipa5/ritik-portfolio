@@ -97,8 +97,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the script below may add data-intro-seen.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Logo intro plays once per visit: mark later page loads before
+            first paint so the CSS hides it (see globals.css "Logo intro"). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("intro-seen")){document.documentElement.setAttribute("data-intro-seen","")}else{sessionStorage.setItem("intro-seen","1")}}catch(e){}`,
+          }}
+        />
         <meta
           name="p:domain_verify"
           content="9f7382bead040ea073ec7ec56997bc6e"
