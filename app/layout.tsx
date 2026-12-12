@@ -210,12 +210,13 @@ export default function RootLayout({
             }),
           }}
         />
+        {/* Analytics loads once the page is idle, so it never delays content. */}
         <Script
-          async
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-TFKGWBDWZV"
-        ></Script>
+        />
 
-        <Script id="ga-init" strategy="afterInteractive">
+        <Script id="ga-init" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

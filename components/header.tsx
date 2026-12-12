@@ -18,37 +18,7 @@ import { useHoverSound } from "@/hooks/use-hover-sound";
 
 const NAV_NOTE_SCALE = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77];
 
-const LOGO_WRAPPER_VARIANTS = {
-  center: {
-    position: "fixed" as const,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: "100vh",
-  },
-  topLeft: {
-    position: "fixed" as const,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: "auto",
-    height: "80px",
-  },
-};
-
-// No animation: used when the logo intro is skipped (already seen this visit,
-// or reduced motion), so the header appears straight in the corner.
-const INSTANT = { duration: 0 };
-
-export default function Header({
-  transition,
-  instant = false,
-}: {
-  transition: boolean;
-  instant?: boolean;
-}) {
-  const isMobile = false;
+export default function Header() {
   const { push } = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
@@ -61,7 +31,7 @@ export default function Header({
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      if (y > lastScrollY.current && y > 100 && transition) {
+      if (y > lastScrollY.current && y > 100) {
         hideY.set(-90);
       } else if (y < lastScrollY.current) {
         hideY.set(0);
@@ -70,7 +40,7 @@ export default function Header({
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [transition, hideY]);
+  }, [hideY]);
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -90,54 +60,19 @@ export default function Header({
 
   return (
     <motion.header
-      variants={LOGO_WRAPPER_VARIANTS}
-      initial="center"
-      animate={transition ? "topLeft" : "center"}
-      transition={
-        instant ? INSTANT : { type: "spring", stiffness: 200, damping: 30 }
-      }
       style={{ y: springY }}
-      className="z-40 flex items-center justify-center "
+      className="fixed inset-x-0 top-0 h-20 z-40 flex items-center justify-center"
     >
       <div className="relative max-w-7xl size-full">
-        {transition ? (
-          <motion.div
-            onClick={() => push("/")}
-            layoutId="logo"
-            className="absolute cursor-pointer z-30 left-5"
-            animate={{
-              top: 32,
-            }}
-            transition={instant ? INSTANT : undefined}
-          >
-            <Logo size="sm" />
-          </motion.div>
-        ) : (
-          <motion.div
-            onClick={() => push("/")}
-            layoutId="logo"
-            className="absolute cursor-pointer z-30 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          >
-            <Logo size={isMobile ? "lg" : "xl"} draw />
-          </motion.div>
-        )}
-
-        <motion.div
-          initial={{
-            top: 28,
-            right: -43,
-            opacity: 0,
-          }}
-          animate={
-            transition
-              ? { top: 28, right: 20, opacity: 1 }
-              : { top: 28, right: -43, opacity: 0 }
-          }
-          transition={
-            instant ? INSTANT : { type: "spring", stiffness: 200, damping: 30 }
-          }
-          className="absolute z-50 flex items-center gap-x-4"
+        {/* The page shows straight away; the name draws itself in the corner. */}
+        <div
+          onClick={() => push("/")}
+          className="absolute cursor-pointer z-30 left-5 top-8"
         >
+          <Logo size="sm" draw />
+        </div>
+
+        <div className="absolute top-7 right-5 z-50 flex items-center gap-x-4">
           <a
             href={BRAND.social.calendly}
             target="_blank"
@@ -158,7 +93,7 @@ export default function Header({
           >
             <Menu size={14} />
           </button>
-        </motion.div>
+        </div>
 
         <AnimatePresence>
           {menuOpen && (

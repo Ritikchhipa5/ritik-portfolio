@@ -1,5 +1,3 @@
-import { IMAGES } from "@/assets/images";
-import Image from "next/image";
 import BlogList from "@/app/(website)/(components)/blog/blog-list";
 import { getPortfolios } from "@/api/portfolio";
 import PortfolioHeader from "@/components/portfolio/portfolio-header";
@@ -26,13 +24,8 @@ async function PortfolioPage() {
   return (
     <>
       <div className="relative w-full  z-30    py-20  overflow-hidden">
-        <Image
-          src={IMAGES.faded_white.src}
-          width={1600}
-          height={1600}
-          alt=""
-          className=" z-10 absolute left-0 right-0 bottom-0 w-full h-[280px]"
-        />
+        {/* Fade into the white page below (CSS, no image to download) */}
+        <div className="pointer-events-none z-10 absolute inset-x-0 bottom-0 h-[280px] bg-gradient-to-b from-transparent to-white" />
         {/* BG gradient */}
         <div className="absolute inset-0 opacity-80 bg-[url('/ellipse.png')] bg-cover bg-center" />
 
