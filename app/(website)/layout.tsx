@@ -2,46 +2,29 @@
 
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import IntroOverlay from "@/components/intro-overlay";
 import SiteCursor from "@/app/(website)/(components)/site-cursor";
-import { cn } from "@/lib/utils";
 import LenisGsapProvider from "@/provider/lenis-gsap-provider";
-import React, { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import React from "react";
 
+// The page renders straight away; the short logo intro (CSS, ~1s, once per
+// visit) plays on top of it.
 function Layout({ children }: { children: React.ReactNode }) {
-  const [transition, setTransition] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Logo intro: the name draws in the centre, then moves to the corner.
-    const timer = setTimeout(() => {
-      setTransition(true);
-      // Unlock scrolling as soon as the content is visible.
-      setIsLoaded(true);
-    }, 1250);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <LenisGsapProvider>
-      <SiteCursor />
-      <div
-        className={cn(
-          "relative min-h-screen w-full bg-white",
-          !isLoaded && "overflow-y-hidden h-dvh"
-        )}
-      >
-        <Header transition={transition} />
-        <div
-          className={cn(
-            "transition-opacity duration-700",
-            transition ? "opacity-100" : "opacity-0"
-          )}
-        >
+    // reducedMotion="user": framer animations drop movement for visitors
+    // who turned on "reduce motion" in their system settings.
+    <MotionConfig reducedMotion="user">
+      <LenisGsapProvider>
+        <IntroOverlay />
+        <SiteCursor />
+        <div className="relative min-h-screen w-full bg-white">
+          <Header />
           {children}
           <Footer />
         </div>
-      </div>
-    </LenisGsapProvider>
+      </LenisGsapProvider>
+    </MotionConfig>
   );
 }
 

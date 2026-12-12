@@ -7,7 +7,7 @@ import { Zap } from "lucide-react";
 
 function MyGoal() {
   const TEXT =
-    "Empowering brands and startups by turning ideas into sleek, high-performing products backed by clean code and robust architecture.";
+    "Helping founders turn ideas into launched products — with AI built in, clean code, and a team that ships.";
 
   return (
     <div className="relative py-10 md:py-20 mt-10 max-w-7xl mx-auto">
@@ -71,7 +71,7 @@ function MyGoal() {
 
       {/* Heading */}
       <h2 className="text-4xl relative z-10 font-newsreader italic text-center font-extralight">
-        My Goal!
+        My goal
       </h2>
 
       {/* Animated text */}

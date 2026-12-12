@@ -41,8 +41,8 @@ export default function ResumeClient({ downloadUrl }: { downloadUrl: string }) {
         </div>
 
         <p className="max-w-xl mb-6 mx-auto text-sm md:text-lg text-neutral-700 dark:text-neutral-400 text-center">
-          Building premium, scalable products with me. Creating web, mobile, UI,
-          and beyond—experiences that truly work.
+          I build SaaS, web and mobile apps with AI agents and automation,
+          leading a small team from MVP to launch.
         </p>
         <div className="flex justify-center">
           <CustomButton onClick={() => setModalOpen(true)} label="My Resume" />

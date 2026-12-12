@@ -12,6 +12,9 @@ export const getLenis = () => _lenis;
 // ScrollTrigger), so Lenis runs its own loop and GSAP stays out of the bundle.
 export default function LenisGsapProvider({ children }: PropsWithChildren) {
   useEffect(() => {
+    // Visitors who asked for reduced motion keep the browser's normal scroll.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const lenis = new Lenis({ smoothWheel: true, autoRaf: true });
     _lenis = lenis;
 

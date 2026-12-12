@@ -87,6 +87,21 @@ export async function getCaseStudySlugs() {
   );
 }
 
+// Slugs + last-edited dates for the sitemap.
+export async function getSitemapDocs(): Promise<{
+  caseStudies: { slug: string; updatedAt: string }[];
+  posts: { slug: string; updatedAt: string }[];
+}> {
+  return client.fetch(`{
+    "caseStudies": *[_type == "portfolio" && isCaseStudy == true && defined(slug.current)]{
+      "slug": slug.current, "updatedAt": _updatedAt
+    },
+    "posts": *[_type == "post" && defined(slug.current)]{
+      "slug": slug.current, "updatedAt": _updatedAt
+    }
+  }`);
+}
+
 // ── Portfolio ───────────────────────────────────────────────────────────────
 
 export async function getTopPortfolios() {

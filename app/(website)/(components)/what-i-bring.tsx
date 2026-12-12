@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 const DESCRIPTION =
-  "From pixel-perfect interfaces to scalable backend systems — I craft end-to-end digital products that are fast, beautiful, and built to grow.";
+  "From interface design to backend and AI — we build complete products that are fast, easy to use and built to grow.";
 
 const LEFT_CHIPS = [
   { label: "React Native",    color: "bg-lime-400",    rotateClass: "rotate-3 xl:rotate-6" },

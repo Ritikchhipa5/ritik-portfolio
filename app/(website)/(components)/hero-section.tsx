@@ -3,12 +3,11 @@
 import { IMAGES } from "@/assets/images";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import CustomButton from "@/components/custom-btn";
 
 const hedline =
-  "Building premium, scalable products with me. Creating web, mobile, UI, and beyond—experiences that truly work.";
+  "I build SaaS, web and mobile apps with AI agents and automation, leading a small team from MVP to launch.";
 
 function HeroSection({ heroImage }: { heroImage?: string }) {
   return (
@@ -28,51 +27,34 @@ function HeroSection({ heroImage }: { heroImage?: string }) {
         </div>
 
         {/* Image */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.7,
-            ease: "easeOut",
-            delay: 0.3,
-          }}
+        <div
+          style={{ animation: "hero-rise 0.7s ease-out 0.3s both" }}
           className="flex-1 relative flex items-end justify-center overflow-hidden"
         >
           <Image
             src={heroImage ?? IMAGES.ritik_full.src}
             width={920}
             height={1190}
-            alt="Ritik"
+            alt="Ritik Chhipa"
             priority
             fetchPriority="high"
             sizes="(max-width: 768px) 90vw, 600px"
             className="z-10 h-full w-auto object-contain object-bottom"
           />
-        </motion.div>
+        </div>
 
         <MiddleSection />
 
         {/* MiddleSection */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 1,
-            ease: "easeOut",
-            delay: 0.5,
-          }}
+        <div
+          style={{ animation: "hero-rise 1s ease-out 0.5s both" }}
           className="relative z-20 shrink-0"
         >
           <BottomSection />
-        </motion.div>
+        </div>
       </div>
-      <Image
-        src={IMAGES.faded_white.src}
-        width={1600}
-        height={1600}
-        alt="Ritik"
-        className=" z-10 absolute left-0 right-0 bottom-0 w-full h-[280px]"
-      />
+      {/* Fade into the white page below (CSS, no image to download) */}
+      <div className="pointer-events-none z-10 absolute inset-x-0 bottom-0 h-[280px] bg-gradient-to-b from-transparent to-white" />
     </div>
   );
 }
@@ -95,14 +77,8 @@ const AvailableBadge = () => {
 
 const MiddleSection = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.7,
-        ease: "easeOut",
-        delay: 0.5,
-      }}
+    <div
+      style={{ animation: "hero-fade-up 0.7s ease-out 0.5s both" }}
       className=" hidden md:flex px-4 absolute h-full w-full justify-between items-center"
     >
       <AvailableBadge />
@@ -110,49 +86,35 @@ const MiddleSection = () => {
       <div className=" z-10 hidden sm:block right-4 md:right-10  font-normal       max-w-[350px] text-gray-700 font-dm-sans   ">
         {hedline}
       </div>
-    </motion.div>
+    </div>
   );
 };
 const Headline = () => {
   return (
     <div className="w-full text-center">
       {/* Heading 1 */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
+      <h1
+        style={{ animation: "hero-rise 0.6s ease-out 0.3s both" }}
         className="text-4xl sm:text-4xl md:text-6xl text-gray-900 lg:text-7xl font-dm-sans font-normal"
       >
         Hi I’m Ritik
-      </motion.h1>
+      </h1>
 
       {/* Heading 2 */}
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.7,
-          ease: "easeOut",
-          delay: 0.3,
-        }}
+      <h2
+        style={{ animation: "hero-rise 0.7s ease-out 0.3s both" }}
         className="text-5xl md:text-7xl mb-2 lg:text-8xl text-gray-900 tracking-tight font-newsreader italic font-extralight"
       >
         Software developer
-      </motion.h2>
+      </h2>
 
       {/* Badge */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 1,
-          ease: "easeOut",
-          delay: 0.3,
-        }}
+      <div
+        style={{ animation: "hero-zoom-in 1s ease-out 0.3s both" }}
         className="md:hidden flex justify-center"
       >
         <AvailableBadge />
-      </motion.div>
+      </div>
     </div>
   );
 };

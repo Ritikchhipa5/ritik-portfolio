@@ -1,7 +1,7 @@
 "use client";
 import { IMAGES } from "@/assets/images";
 
-import { routes } from "@/lib/constant";
+import { footerRoutes } from "@/lib/constant";
 
 import { MdOutlineStar } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import CustomButton from "@/components/custom-btn";
+import { BRAND } from "@/lib/brand";
 
 const PHONE_DISPLAY = "+91 90015 86400";
 const PHONE_TEL = "tel:+919001586400";
@@ -151,7 +152,7 @@ function Footer() {
             className="flex mb-16 gap-8 border-t border-gray-900/10 pt-8 md:flex-row flex-col items-center justify-between"
           >
             <nav className="flex gap-8 flex-wrap justify-center    text-sm font-dm-sans text-gray-700 ">
-              {routes.map((route, index) => (
+              {footerRoutes.map((route, index) => (
                 <Link
                   key={index}
                   href={route.link}
@@ -162,12 +163,13 @@ function Footer() {
               ))}
             </nav>
             <p className="text-xs font-dm-sans text-black/50">
-              © {new Date().getFullYear()} Ritik Chhipa. All rights reserved.
+              © {new Date().getFullYear()} {BRAND.teamName}. All rights reserved.
             </p>
           </motion.div>
         </div>
       </div>
-      <motion.h1
+      <motion.p
+        aria-hidden="true"
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.2 }}
@@ -177,8 +179,8 @@ function Footer() {
         className=" block font-newsreader text-center bottom-0 relative   italic  text-[14vw]  leading-[0.9]  text-black  font-light
     "
       >
-        Ritik Chhipa
-      </motion.h1>
+        {BRAND.name}
+      </motion.p>
     </footer>
   );
 }

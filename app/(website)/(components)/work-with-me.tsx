@@ -8,36 +8,36 @@ import { ArrowUpRight } from "lucide-react";
 
 const SERVICES = [
   {
-    icon: Rocket,
+    icon: Bot,
     color: "bg-lime-400",
     num: "01",
+    title: "AI Agents & Automation",
+    description:
+      "Custom AI agents, workflow automation, RAG / chat-with-your-data, and AI features inside your existing apps — built on OpenAI, Claude and the latest AI tools.",
+  },
+  {
+    icon: Rocket,
+    color: "bg-sky-400",
+    num: "02",
     title: "MVP Development",
     description:
-      "Turn your idea into a working product fast. I build lean, launch-ready MVPs so you can validate and iterate with real users.",
+      "Turn your idea into a working product fast. We build lean, launch-ready MVPs so you can validate and iterate with real users.",
   },
   {
     icon: Layers,
-    color: "bg-sky-400",
-    num: "02",
+    color: "bg-orange-400",
+    num: "03",
     title: "SaaS Development",
     description:
-      "Multi-tenant SaaS platforms built for scale — auth, billing, dashboards, and everything in between.",
+      "Scalable SaaS platforms with auth, billing, dashboards and AI built in — everything you need to launch and grow.",
   },
   {
     icon: Smartphone,
-    color: "bg-orange-400",
-    num: "03",
+    color: "bg-violet-400",
+    num: "04",
     title: "Mobile Apps",
     description:
       "Cross-platform iOS & Android apps with React Native. Native feel, shared codebase, fast delivery.",
-  },
-  {
-    icon: Bot,
-    color: "bg-purple-400",
-    num: "04",
-    title: "AI Integration",
-    description:
-      "Embed OpenAI, Claude, and custom AI agents into your product. Smarter workflows, better user experiences.",
   },
   {
     icon: Palette,
@@ -45,7 +45,7 @@ const SERVICES = [
     num: "05",
     title: "UI/UX Design",
     description:
-      "Modern, pixel-perfect interfaces backed by strong UX principles — from wireframes to polished design systems.",
+      "Product design by our in-house designer — from wireframes to polished interfaces and design systems.",
   },
 ];
 

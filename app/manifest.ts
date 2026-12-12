@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ritik Chhipa — Full-Stack & Mobile App Developer",
-    short_name: "Ritik Chhipa — Full-Stack & Mobile App Developer",
-    description:
-      "Ritik is a full-stack, mobile, and Web3 developer building premium, scalable digital products. Trusted by more than 50+ clients.",
+    name: BRAND.name,
+    short_name: "Ritik",
+    description: `${BRAND.descriptor}. ${BRAND.pitch}`,
     start_url: "/",
     display: "standalone",
     background_color: "#fff",
