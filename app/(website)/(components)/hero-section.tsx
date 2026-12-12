@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import CustomButton from "@/components/custom-btn";
 
 const hedline =
-  "Building premium, scalable products with me. Creating web, mobile, UI, and beyond—experiences that truly work.";
+  "I build SaaS, web and mobile apps with AI agents and automation, leading a small team from MVP to launch.";
 
 function HeroSection({ heroImage }: { heroImage?: string }) {
   return (
@@ -42,7 +42,7 @@ function HeroSection({ heroImage }: { heroImage?: string }) {
             src={heroImage ?? IMAGES.ritik_full.src}
             width={920}
             height={1190}
-            alt="Ritik"
+            alt="Ritik Chhipa"
             priority
             fetchPriority="high"
             sizes="(max-width: 768px) 90vw, 600px"
@@ -70,7 +70,7 @@ function HeroSection({ heroImage }: { heroImage?: string }) {
         src={IMAGES.faded_white.src}
         width={1600}
         height={1600}
-        alt="Ritik"
+        alt=""
         className=" z-10 absolute left-0 right-0 bottom-0 w-full h-[280px]"
       />
     </div>

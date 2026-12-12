@@ -16,6 +16,7 @@ export const metadata = {
       "AI SaaS, web, and mobile projects delivered for 50+ clients worldwide. React, Next.js, React Native, OpenAI.",
     url: "https://www.ritikchhipa.xyz/portfolio",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -29,7 +30,7 @@ async function PortfolioPage() {
           src={IMAGES.faded_white.src}
           width={1600}
           height={1600}
-          alt="Ritik"
+          alt=""
           className=" z-10 absolute left-0 right-0 bottom-0 w-full h-[280px]"
         />
         {/* BG gradient */}

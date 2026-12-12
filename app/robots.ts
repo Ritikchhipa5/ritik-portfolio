@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/private/",
+      // Sanity Studio (CMS admin) and API routes are not for search results.
+      disallow: ["/studio", "/api/"],
     },
-    sitemap: "https://www.ritikchhipa.xyz/sitemap.xml",
+    sitemap: `${BRAND.url}/sitemap.xml`,
   };
 }

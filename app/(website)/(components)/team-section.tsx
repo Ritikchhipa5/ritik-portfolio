@@ -10,7 +10,7 @@ const TEAM = [
   {
     name: "Ritik Chhipa",
     role: "Software Engineer & Product Builder",
-    bio: "Building end-to-end digital products — from fast MVPs to production-grade SaaS and mobile apps. 4+ years, 50+ clients, zero compromises on quality.",
+    bio: "Leads every project end to end — from MVPs to production SaaS, mobile apps and AI agents. 5+ years, 50+ clients.",
     image: "/ritik-team.jpg",
     tags: [
       "Next.js",
@@ -30,7 +30,7 @@ const TEAM = [
   {
     name: "Angelina Kalinnikova",
     role: "UI/UX Designer",
-    bio: "Crafting intuitive, pixel-perfect interfaces that users love. Specialised in product design, design systems, and brand identity.",
+    bio: "Designs clear, intuitive interfaces. Specialised in product design, design systems and brand identity.",
     image: "/angelina.jpg",
     tags: [
       "Figma",

@@ -7,7 +7,7 @@ import SectionHeading from "@/app/(website)/(components)/section-heading";
 const REASONS = [
   {
     label: "Startup MVP Specialist",
-    desc: "I cut scope ruthlessly and build what matters. Most MVPs shipped within 2–4 weeks.",
+    desc: "I focus scope on what matters. Most MVPs launch in 3–6 weeks.",
   },
   {
     label: "Full Stack + Mobile",
@@ -23,7 +23,7 @@ const REASONS = [
   },
   {
     label: "Clean, Maintainable Code",
-    desc: "No spaghetti. Every project is documented, tested, and easy for any dev to pick up.",
+    desc: "Every project is documented and easy for any developer to pick up.",
   },
   {
     label: "Global Client Experience",

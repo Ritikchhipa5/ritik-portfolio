@@ -13,6 +13,7 @@ export const metadata = {
       "Top Rated Upwork freelancer. AI SaaS, React, Next.js, React Native. 100% Job Success. Book a consultation.",
     url: "https://www.ritikchhipa.xyz/contact",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -34,7 +35,7 @@ export default async function ContactPage() {
           src={IMAGES.faded_white.src}
           width={1600}
           height={1600}
-          alt="Ritik"
+          alt=""
           className=" z-10 absolute left-0 right-0 bottom-0 w-full h-[280px]"
         />
         {/* BG gradient */}
@@ -44,8 +45,7 @@ export default async function ContactPage() {
           <SectionHeading
             primaryHeading="Hire Me"
             secondHeading="Tell me about your project"
-            paragraph="I build premium, scalable websites, apps, and digital
-          experiences. Let’s collaborate and bring your idea to life"
+            paragraph="Tell me what you’re building. I reply within 24 hours, and we’ll plan your product from MVP to launch."
           />
 
           {/* Social Cards */}

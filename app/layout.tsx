@@ -3,7 +3,8 @@ import "./globals.css";
 import Script from "next/script";
 import { SanityLive } from "@/sanity/lib/live";
 import { Toaster } from "@/components/ui/sonner";
-import { getSiteImages } from "@/api/site-images";
+import type { Metadata } from "next";
+import { BRAND } from "@/lib/brand";
 
 // All three are variable fonts: leaving out `weight` loads one file per
 // style that covers every weight (200–800), instead of one file per weight.
@@ -29,78 +30,49 @@ const inter = Inter({
   style: ["italic", "normal"],
 });
 
-const BASE_URL = "https://www.ritikchhipa.xyz";
+const BASE_URL = BRAND.url;
 
-const staticMetadata = {
+const SITE_TITLE = `${BRAND.name} — ${BRAND.descriptor}`;
+const SITE_DESCRIPTION = `${BRAND.pitch} ${BRAND.stats.years} years, ${BRAND.stats.products} products, Top Rated on Upwork with ${BRAND.stats.jobSuccess} Job Success. Clients in the ${BRAND.regionsShort}.`;
+const SHORT_DESCRIPTION = `${BRAND.descriptor}. ${BRAND.stats.years} years, ${BRAND.stats.products} products, Top Rated on Upwork.`;
+
+const staticMetadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Ritik Chhipa — AI SaaS & Full-Stack Developer | React, Next.js, React Native",
-    template: "%s | Ritik Chhipa",
+    default: SITE_TITLE,
+    template: `%s | ${BRAND.name}`,
   },
-  description:
-    "Ritik Chhipa is a Top Rated Upwork freelancer and full-stack developer specialising in AI SaaS platforms, React, Next.js, React Native, and OpenAI integrations. 100% Job Success. Trusted by 50+ clients worldwide.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "Ritik Chhipa",
-    "full stack developer",
-    "AI SaaS developer",
-    "OpenAI integration developer",
-    "ChatGPT developer",
-    "React developer for hire",
-    "Next.js developer for hire",
-    "React Native developer for hire",
-    "Node.js developer",
-    "NestJS developer",
-    "TypeScript developer",
-    "mobile app developer",
-    "UI UX designer",
-    "SaaS developer",
-    "freelance full stack developer",
-    "hire full stack developer",
-    "hire React developer",
-    "hire Next.js developer",
-    "hire mobile app developer",
-    "Upwork Top Rated developer",
-    "100% Job Success Upwork",
-    "software engineer for hire",
-    "full stack developer US",
-    "full stack developer UK",
-    "full stack developer Canada",
-    "full stack developer Singapore",
-    "full stack developer UAE",
-    "AI developer for startups",
-    "AWS cloud developer",
-    "product designer",
-    "portfolio",
+    BRAND.name,
+    "AI agents",
+    "AI automation",
+    "SaaS development",
+    "web app development",
+    "mobile app development",
+    "MVP development",
+    "React Native",
+    "Next.js",
+    "OpenAI and Claude integration",
   ],
-  authors: [{ name: "Ritik Chhipa", url: BASE_URL }],
-  creator: "Ritik Chhipa",
-  publisher: "Ritik Chhipa",
+  authors: [{ name: BRAND.name, url: BASE_URL }],
+  creator: BRAND.name,
+  publisher: BRAND.name,
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Ritik Chhipa — AI SaaS & Full-Stack Developer | React, Next.js, React Native",
-    description:
-      "Top Rated Upwork freelancer building AI SaaS platforms, web & mobile apps with React, Next.js, React Native and OpenAI. 100% Job Success. 50+ clients worldwide.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: BASE_URL,
-    siteName: "Ritik Chhipa",
-    images: [
-      {
-        url: `${BASE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Ritik Chhipa — AI SaaS & Full-Stack Developer",
-      },
-    ],
+    siteName: BRAND.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ritik Chhipa — AI SaaS & Full-Stack Developer",
-    description:
-      "Top Rated Upwork freelancer. React, Next.js, React Native, OpenAI. 100% Job Success. 50+ clients worldwide.",
-    images: [`${BASE_URL}/og-image.jpg`],
+    title: SITE_TITLE,
+    description: SHORT_DESCRIPTION,
     creator: "@ritikchhipa5",
   },
   robots: {
@@ -115,18 +87,9 @@ const staticMetadata = {
   },
 };
 
-export async function generateMetadata() {
-  const { ogImage } = await getSiteImages();
-  const image = ogImage ?? `${BASE_URL}/og-image.jpg`;
-  return {
-    ...staticMetadata,
-    openGraph: {
-      ...staticMetadata.openGraph,
-      images: [{ ...staticMetadata.openGraph.images[0], url: image }],
-    },
-    twitter: { ...staticMetadata.twitter, images: [image] },
-  };
-}
+// The share image comes from app/opengraph-image.tsx (and twitter-image.tsx),
+// generated from lib/brand.ts.
+export const metadata = staticMetadata;
 
 export default function RootLayout({
   children,
@@ -136,7 +99,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="google-adsense-account" content="ca-pub-4548722974359094" />
         <meta
           name="p:domain_verify"
           content="9f7382bead040ea073ec7ec56997bc6e"
@@ -152,57 +114,99 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Ritik Chhipa",
+              name: BRAND.name,
               url: BASE_URL,
-              image: `${BASE_URL}/og-image.jpg`,
-              jobTitle: "AI SaaS & Full-Stack Developer",
-              description:
-                "Top Rated Upwork freelancer specialising in AI SaaS platforms, React, Next.js, React Native, and OpenAI integrations. 100% Job Success. 50+ clients across US, UK, Canada, Singapore, and UAE.",
-              email: "ritikchhipa5@gmail.com",
+              image: `${BASE_URL}/opengraph-image`,
+              jobTitle: BRAND.role,
+              description: SITE_DESCRIPTION,
+              email: BRAND.email,
               telephone: "+919001586400",
               sameAs: [
-                "https://www.linkedin.com/in/ritikchhipa5/",
-                "https://www.upwork.com/freelancers/~01567a14a1df3e84cd",
-                "https://github.com/Ritikchhipa5",
-                "https://wa.me/919001586400",
+                BRAND.social.linkedin,
+                BRAND.social.upwork,
+                BRAND.social.github,
+                BRAND.social.x,
+                BRAND.social.instagram,
+                BRAND.social.whatsapp,
               ],
               knowsAbout: [
+                "AI Agents",
+                "AI Automation",
+                "Workflow Automation",
+                "LLM Integration",
+                "RAG (Retrieval-Augmented Generation)",
+                "OpenAI",
+                "Claude",
+                "SaaS Development",
+                "MVP Development",
+                "Mobile App Development",
+                "React Native",
                 "Next.js",
                 "React",
                 "Node.js",
                 "NestJS",
-                "React Native",
-                "OpenAI",
-                "ChatGPT",
-                "AI SaaS",
                 "TypeScript",
                 "PostgreSQL",
                 "MongoDB",
-                "Prisma",
                 "AWS",
-                "Docker",
                 "UI/UX Design",
-                "Tailwind CSS",
               ],
               hasOccupation: {
                 "@type": "Occupation",
-                name: "Full-Stack Developer",
-                occupationLocation: { "@type": "Country", name: "Worldwide" },
-                estimatedSalary: {
-                  "@type": "MonetaryAmountDistribution",
-                  currency: "USD",
-                  median: 25,
-                  unitText: "HOUR",
+                name: BRAND.role,
+                occupationLocation: BRAND.regions.map((name) => ({
+                  "@type": "Place",
+                  name,
+                })),
+              },
+              makesOffer: {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: BRAND.descriptor,
+                  description: BRAND.pitch,
+                  provider: { "@type": "Organization", name: BRAND.teamName },
+                  areaServed: BRAND.regions,
                 },
               },
-              offers: {
-                "@type": "Offer",
-                description:
-                  "Freelance AI SaaS development, full-stack web & mobile app development, and UI/UX design services. Available for clients in US, UK, Canada, Singapore, and UAE.",
-                price: "25",
-                priceCurrency: "USD",
-                priceSpecification: { "@type": "UnitPriceSpecification", price: 25, priceCurrency: "USD", unitText: "HOUR" },
-              },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${BASE_URL}/#website`,
+                  url: BASE_URL,
+                  name: BRAND.name,
+                  description: SITE_DESCRIPTION,
+                  inLanguage: "en",
+                },
+                {
+                  "@type": "ProfessionalService",
+                  "@id": `${BASE_URL}/#service`,
+                  name: BRAND.teamName,
+                  url: BASE_URL,
+                  email: BRAND.email,
+                  description: BRAND.pitch,
+                  slogan: BRAND.tagline,
+                  image: `${BASE_URL}/opengraph-image`,
+                  founder: { "@type": "Person", name: BRAND.name, url: BASE_URL },
+                  areaServed: BRAND.regions,
+                  serviceType: [
+                    "AI Agents & Automation",
+                    "MVP Development",
+                    "SaaS Development",
+                    "Mobile App Development",
+                    "UI/UX Design",
+                  ],
+                  sameAs: Object.values(BRAND.social),
+                },
+              ],
             }),
           }}
         />

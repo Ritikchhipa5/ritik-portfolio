@@ -1,53 +1,67 @@
 import type { MetadataRoute } from "next";
-import { getCaseStudySlugs } from "@/api/portfolio";
+import { getSitemapDocs } from "@/api/portfolio";
+import { BRAND } from "@/lib/brand";
 
-const BASE_URL = "https://www.ritikchhipa.xyz";
+const BASE_URL = BRAND.url;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const caseStudySlugs: { slug: string }[] = await getCaseStudySlugs().catch(() => []);
+  const { caseStudies, posts } = await getSitemapDocs().catch(() => ({
+    caseStudies: [],
+    posts: [],
+  }));
 
-  const caseStudyEntries: MetadataRoute.Sitemap = caseStudySlugs.map(({ slug }) => ({
-    url: `${BASE_URL}/case-studies/${slug}`,
-    lastModified: new Date(),
+  // Listing pages change when their newest document changes.
+  const newest = (docs: { updatedAt: string }[]) =>
+    docs.length
+      ? new Date(Math.max(...docs.map((d) => Date.parse(d.updatedAt))))
+      : undefined;
+
+  const caseStudyEntries: MetadataRoute.Sitemap = caseStudies.map((d) => ({
+    url: `${BASE_URL}/case-studies/${d.slug}`,
+    lastModified: new Date(d.updatedAt),
     changeFrequency: "monthly",
     priority: 0.8,
+  }));
+
+  const postEntries: MetadataRoute.Sitemap = posts.map((d) => ({
+    url: `${BASE_URL}/blogs/${d.slug}`,
+    lastModified: new Date(d.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.6,
   }));
 
   return [
     {
       url: BASE_URL,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${BASE_URL}/portfolio`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/case-studies`,
-      lastModified: new Date(),
+      lastModified: newest(caseStudies),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...caseStudyEntries,
     {
       url: `${BASE_URL}/contact`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/blogs`,
-      lastModified: new Date(),
+      lastModified: newest(posts),
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    ...postEntries,
     {
       url: `${BASE_URL}/resume`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
     },

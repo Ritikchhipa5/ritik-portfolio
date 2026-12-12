@@ -21,7 +21,7 @@ function WhoAmI({ heroImage }: { heroImage?: string }) {
               height={1000}
               src={heroImage ?? IMAGES.ritik_full.src}
               className="rounded-3xl aspect-square w-full object-contain px-10 pt-10"
-              alt="Ritik"
+              alt="Ritik Chhipa"
             />
           </div>
 

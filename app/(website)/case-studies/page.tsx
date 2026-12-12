@@ -12,6 +12,7 @@ export const metadata = {
       "How Ritik Chhipa solved real client problems with AI SaaS, React, Next.js, and React Native. Results included.",
     url: "https://www.ritikchhipa.xyz/case-studies",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -1,3 +1,4 @@
+// Main navigation (header menu, 404 page).
 export const routes = [
   {
     link: "/",
@@ -13,16 +14,21 @@ export const routes = [
   },
   {
     link: "/blogs",
-    label: "Blogs",
-  },
-  {
-    link: "/contact",
-    label: "Contact",
+    label: "Blog",
   },
   {
     link: "/contact#about",
     label: "About",
   },
+  {
+    link: "/contact",
+    label: "Contact",
+  },
+];
+
+// Footer links: main navigation plus Resume.
+export const footerRoutes = [
+  ...routes,
   {
     link: "/resume",
     label: "Resume",

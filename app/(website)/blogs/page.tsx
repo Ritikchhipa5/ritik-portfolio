@@ -13,6 +13,7 @@ export const metadata = {
       "Practical articles on AI SaaS, React, Next.js, React Native, and freelancing by Ritik Chhipa.",
     url: "https://www.ritikchhipa.xyz/blogs",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 

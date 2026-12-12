@@ -1,7 +1,7 @@
 import { getPostBySlug, getTopPosts } from "@/api/articles";
 import Image from "next/image";
 import Link from "next/link";
-import moment from "moment";
+import { format, isValid } from "date-fns";
 
 import { notFound } from "next/navigation";
 
@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: any) {
   const title = article.title ?? "Blog";
   const description =
     article.description ?? article.title ?? "Read this blog article";
-  const image = article.mainImage?.asset?.url ?? "";
+  const image =
+    article.mainImage?.asset?.url ?? "https://www.ritikchhipa.xyz/opengraph-image";
   const url = `https://www.ritikchhipa.xyz/blogs/${slug}`;
 
   return {
@@ -102,9 +103,12 @@ async function ArticlePage({ params }: ArticlePageProps) {
               <h1 className=" font-newsreader text-5xl font-light">
                 {pageData?.title}
               </h1>
-              <p className="text-muted-foreground font-dm-sans text-sm">
-                {moment(pageData?.publishedDate).format("MMM DD, YYYY")}
-              </p>
+              {pageData?.publishedDate &&
+                isValid(new Date(pageData.publishedDate)) && (
+                  <p className="text-muted-foreground font-dm-sans text-sm">
+                    {format(new Date(pageData.publishedDate), "MMM dd, yyyy")}
+                  </p>
+                )}
             </div>
           </div>
 

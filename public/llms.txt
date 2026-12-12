@@ -1,46 +1,51 @@
-# Ritik Chhipa — Portfolio
+# Ritik Chhipa
 
-> Full-Stack Developer, UI/UX Designer, and Mobile App Engineer building premium, scalable digital products. Trusted by 50+ clients worldwide.
+> SaaS, Web & Mobile Apps · AI Agents & Automation. Ritik Chhipa builds SaaS, web and mobile apps with AI agents and automation, leading a small team from MVP to launch.
 
 ## About
 
-Ritik Chhipa is an independent software developer and designer based in India, available globally. He specialises in end-to-end product development — from pixel-perfect UI/UX design and branding to production-grade web and mobile applications. He has worked with founders, startups, and enterprises across the US, UK, Europe, and Asia.
+Ritik Chhipa is a Lead Developer with 5+ years of experience and 50+ products shipped for founders and startups worldwide. He leads every project personally; his team (Ritik Chhipa & Team) of designers and engineers helps deliver. Top Rated on Upwork with 100% Job Success. Replies within 24 hours.
+
+Clients in: US, UK, Canada, Europe, Germany, UAE, Saudi Arabia, Russia, Singapore, Australia, India.
 
 ## Services
 
-- Full-Stack Web Development (Next.js, React, Node.js, NestJS)
-- Mobile App Development (React Native)
-- UI/UX Design & Design Systems
-- SaaS Product Development
-- Cloud Infrastructure (AWS)
-- Blockchain / Web3 Development
-- Brand Identity & Visual Design
+1. AI Agents & Automation: custom AI agents, workflow automation, RAG / chat-with-your-data, AI features inside existing apps (OpenAI, Claude)
+2. MVP Development: lean, launch-ready MVPs to validate with real users
+3. SaaS Development: scalable SaaS platforms with auth, billing, dashboards and AI built in
+4. Mobile Apps: cross-platform iOS & Android apps with React Native
+5. UI/UX Design: product design and design systems by an in-house designer
 
-## Tech Stack
+## Tech stack
 
+AI: OpenAI, Claude, LLM integration, RAG, AI agents, workflow automation
 Frontend: Next.js, React, TypeScript, Tailwind CSS, Framer Motion
-Backend: Node.js, NestJS, Express, REST, GraphQL
+Backend: Node.js, NestJS, Express, REST, GraphQL, Prisma
 Mobile: React Native (iOS & Android)
 Database: PostgreSQL, MongoDB, Redis
-Cloud: AWS (EC2, S3, Lambda, RDS), Vercel, Supabase
-Web3: Solidity, Hardhat, Ethers.js
+Cloud: AWS, Vercel, Supabase, Firebase, Docker
 
 ## Pages
 
-- [Home](https://www.ritikchhipa.xyz/) — Hero, goal, tech stack, portfolio highlights, testimonials, blog, FAQ
-- [Portfolio](https://www.ritikchhipa.xyz/portfolio) — Full project showcase with case studies
-- [Blogs](https://www.ritikchhipa.xyz/blogs) — Technical articles and tutorials
-- [Contact](https://www.ritikchhipa.xyz/contact) — Hire page with email, LinkedIn, Upwork, WhatsApp
-- [Resume](https://www.ritikchhipa.xyz/resume) — Downloadable CV
+- [Home](https://www.ritikchhipa.xyz/): services, selected work, case studies, process, testimonials, FAQ
+- [Case Studies](https://www.ritikchhipa.xyz/case-studies): in-depth write-ups of client projects
+- [Portfolio](https://www.ritikchhipa.xyz/portfolio): all projects by category
+- [Blog](https://www.ritikchhipa.xyz/blogs): articles on AI, SaaS and app development
+- [Contact](https://www.ritikchhipa.xyz/contact): contact form, booking a call, about Ritik
+- [Resume](https://www.ritikchhipa.xyz/resume): downloadable resume
 
 ## Contact
 
-- Email: ritikchhipa5@gmail.com
+- Email: work@ritikchhipa.xyz
+- Book a call: https://calendly.com/ritikchhipa5
 - LinkedIn: https://www.linkedin.com/in/ritikchhipa5/
 - Upwork: https://www.upwork.com/freelancers/~01567a14a1df3e84cd
+- GitHub: https://github.com/Ritikchhipa5
+- Instagram: https://www.instagram.com/ritikchhipa.xyz
+- X: https://x.com/Ritikchhipa5
 - WhatsApp: https://wa.me/919001586400
 - Website: https://www.ritikchhipa.xyz
 
 ## Availability
 
-Open to freelance projects, long-term contracts, and startup collaborations.
+Open to new projects: MVPs, SaaS products, mobile apps, AI agents and automation, and long-term partnerships.

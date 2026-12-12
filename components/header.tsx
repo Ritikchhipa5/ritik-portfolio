@@ -11,6 +11,7 @@ import { Logo } from "@/components/logo";
 import { useEffect, useRef, useState } from "react";
 
 import { routes } from "@/lib/constant";
+import { BRAND } from "@/lib/brand";
 import { useRouter } from "next/navigation";
 import { getLenis } from "@/provider/lenis-gsap-provider";
 import { useHoverSound } from "@/hooks/use-hover-sound";
@@ -36,7 +37,17 @@ const LOGO_WRAPPER_VARIANTS = {
   },
 };
 
-export default function Header({ transition }: { transition: boolean }) {
+// No animation: used when the logo intro is skipped (already seen this visit,
+// or reduced motion), so the header appears straight in the corner.
+const INSTANT = { duration: 0 };
+
+export default function Header({
+  transition,
+  instant = false,
+}: {
+  transition: boolean;
+  instant?: boolean;
+}) {
   const isMobile = false;
   const { push } = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -82,7 +93,9 @@ export default function Header({ transition }: { transition: boolean }) {
       variants={LOGO_WRAPPER_VARIANTS}
       initial="center"
       animate={transition ? "topLeft" : "center"}
-      transition={{ type: "spring", stiffness: 200, damping: 30 }}
+      transition={
+        instant ? INSTANT : { type: "spring", stiffness: 200, damping: 30 }
+      }
       style={{ y: springY }}
       className="z-40 flex items-center justify-center "
     >
@@ -95,6 +108,7 @@ export default function Header({ transition }: { transition: boolean }) {
             animate={{
               top: 32,
             }}
+            transition={instant ? INSTANT : undefined}
           >
             <Logo size="sm" />
           </motion.div>
@@ -119,10 +133,25 @@ export default function Header({ transition }: { transition: boolean }) {
               ? { top: 28, right: 20, opacity: 1 }
               : { top: 28, right: -43, opacity: 0 }
           }
-          transition={{ type: "spring", stiffness: 200, damping: 30 }}
+          transition={
+            instant ? INSTANT : { type: "spring", stiffness: 200, damping: 30 }
+          }
           className="absolute z-50 flex items-center gap-x-4"
         >
+          <a
+            href={BRAND.social.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 h-8 rounded-full border border-black bg-black px-4 font-dm-sans text-xs font-medium text-white shadow-sm hover:bg-white hover:text-black transition-colors"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-500" />
+            </span>
+            Book a call
+          </a>
           <button
+            aria-label="Open menu"
             onClick={() => setMenuOpen(!menuOpen)}
             onMouseEnter={() => playHoverTune()}
             className="h-8 w-8 rounded-full bg-black/5 hover:bg-black/10 cursor-pointer transition-colors flex items-center justify-center"
